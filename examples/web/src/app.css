@@ -1,0 +1,33 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #0f5c5c;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+#root > :first-child {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.mailbox {
+  padding: 6px 12px;
+  background: #fff3c4;
+  color: #1d1b19;
+  font:
+    13px system-ui,
+    sans-serif;
+  text-align: center;
+}
