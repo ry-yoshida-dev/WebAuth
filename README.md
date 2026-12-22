@@ -24,12 +24,19 @@ Python server:
 pip install "web-auth-server @ git+https://github.com/ry-yoshida-dev/WebAuth#subdirectory=servers/python"
 ```
 
-The npm packages are not on the npm registry. Build and pack them from a clone, then install both files in the
-application:
+The npm packages are not on the npm registry: each release attaches them to its GitHub Release. Install both, and
+point `@web-auth/web`'s dependency on `@web-auth/core` at the same file:
 
-```bash
-npm install && npm run build
-npm pack --workspace packages/core --workspace packages/web
+```json
+{
+  "dependencies": {
+    "@web-auth/core": "https://github.com/ry-yoshida-dev/WebAuth/releases/download/v0.1.0/web-auth-core-0.1.0.tgz",
+    "@web-auth/web": "https://github.com/ry-yoshida-dev/WebAuth/releases/download/v0.1.0/web-auth-web-0.1.0.tgz"
+  },
+  "overrides": {
+    "@web-auth/core": "$@web-auth/core"
+  }
+}
 ```
 
 ## Usage
@@ -89,5 +96,6 @@ npm run build
 npm run dev --workspace examples/web
 ```
 
+Pushing a tag such as `v0.1.0` releases the npm packages; every package and the server must carry its version.
 GitHub Actions runs the npm `typecheck`, `lint`, `format:check`, `test` and `e2e` scripts, plus ruff, mypy, basedpyright
 and pytest for [servers/python](servers/python).
