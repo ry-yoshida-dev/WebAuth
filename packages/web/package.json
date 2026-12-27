@@ -1,6 +1,6 @@
 {
   "name": "@web-auth/web",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "React sign-in, sign-up and account screens of WebAuth, in Japanese and English.",
   "license": "MIT",
   "type": "module",
@@ -27,7 +27,7 @@
     "test": "node --import tsx --test \"src/**/*.test.ts\""
   },
   "dependencies": {
-    "@web-auth/core": "0.2.0"
+    "@web-auth/core": "0.3.0"
   },
   "peerDependencies": {
     "react": ">=19",
