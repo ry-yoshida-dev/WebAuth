@@ -12,6 +12,7 @@ Routes, the cookies, and the shapes of requests and answers.
 | [authorization_answer.py](authorization_answer.py) | Answer: the page of a provider |
 | [browser_cookies.py](browser_cookies.py) | Cookies holding the secrets of a browser |
 | [code_request.py](code_request.py) | Request body: a code sent by email |
+| [connection_kind.py](connection_kind.py) | Types of ASGI connections |
 | [credentials_request.py](credentials_request.py) | Request body: an email address and a password |
 | [email_request.py](email_request.py) | Request body: an email address |
 | [identity_answer.py](identity_answer.py) | Answer: an external account |

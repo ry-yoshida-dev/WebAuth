@@ -1,5 +1,6 @@
 """Signing in with email and with external accounts, for FastAPI applications."""
 
+from .access_guard import AccessGuard
 from .auth_error import AuthError
 from .auth_error_code import AuthErrorCode
 from .auth_settings import AuthSettings
@@ -38,6 +39,7 @@ from .storage import (
 from .web_auth import WebAuth
 
 __all__ = [
+    "AccessGuard",
     "Account",
     "AccountConflictError",
     "AccountStore",

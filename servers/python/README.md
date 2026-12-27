@@ -2,7 +2,8 @@
 
 ## Overview
 
-FastAPI routes for signing in with email and with external accounts. The server keeps every secret: browsers only hold
+FastAPI routes for signing in with email and with external accounts, and a guard for applications on the user's own
+machine. The server keeps every secret: browsers only hold
 random tokens in cookies that scripts cannot read, and passwords are hashed with Argon2id.
 
 ## Components
@@ -37,6 +38,15 @@ settings = AuthSettings(
     sign_in_limit=RateLimit(5, timedelta(minutes=10)),
 )
 WebAuth(settings, email_sender, accounts=MyAccountStore(), expiring_store=MyExpiringStore(), providers=providers)
+```
+
+An application one user starts on their own machine needs no accounts. Only browsers that opened the printed address can
+use it, and pages of other sites cannot:
+
+```python
+token = AccessGuard.new_token()
+app.add_middleware(AccessGuard, token=token, cookie_name="my_app_token_8000")
+print(AccessGuard.address("http://127.0.0.1:8000", token))
 ```
 
 Requests are limited per client address. Behind a reverse proxy, run uvicorn with `--proxy-headers` and

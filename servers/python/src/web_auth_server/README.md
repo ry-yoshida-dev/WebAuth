@@ -8,6 +8,7 @@ Package of the server; [\_\_init\_\_.py](__init__.py) is the public API and [web
 
 | Component | Responsibility |
 |-----------|----------------|
+| [access_guard.py](access_guard.py) | Access to an application running on the user's own machine, by a token in its address |
 | [auth_error.py](auth_error.py) | Error raised when a request is refused |
 | [auth_error_code.py](auth_error_code.py) | Reasons a request is refused, as sent to the browser |
 | [auth_settings.py](auth_settings.py) | Settings of the sign-in routes |
