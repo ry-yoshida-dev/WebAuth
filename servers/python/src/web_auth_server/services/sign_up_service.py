@@ -5,14 +5,14 @@ from datetime import UTC, datetime
 
 from ..auth_error import AuthError
 from ..auth_error_code import AuthErrorCode
+from ..auth_mailer import AuthMailer
 from ..auth_settings import AuthSettings
-from ..email_composer import EmailComposer
 from ..email_delivery_error import EmailDeliveryError
 from ..locale import Locale
 from ..models import Account, BrowserTokens, Identity, PendingSignUp, PendingStep, ProviderProfile
 from ..storage import AccountConflictError, AccountStore, ExpiringStore
 from .email_address import is_email, parse_email
-from .password_hashing import PasswordHashing
+from .password_hasher import PasswordHasher
 from .rate_limiter import RateLimiter
 from .secret import hash_secret, new_secret
 from .session_service import SessionService
@@ -34,11 +34,11 @@ class SignUpService:
         Where sign-ups in progress are kept.
     sessions : SessionService
         Signs users in once finished.
-    passwords : PasswordHashing
+    passwords : PasswordHasher
         Checks and hashes passwords.
     limiter : RateLimiter
         Limits emails and password entries.
-    composer : EmailComposer
+    mailer : AuthMailer
         Sends the emails.
     """
 
@@ -48,17 +48,17 @@ class SignUpService:
         accounts: AccountStore,
         store: ExpiringStore,
         sessions: SessionService,
-        passwords: PasswordHashing,
+        passwords: PasswordHasher,
         limiter: RateLimiter,
-        composer: EmailComposer,
+        mailer: AuthMailer,
     ) -> None:
         self._settings: AuthSettings = settings
         self._accounts: AccountStore = accounts
         self._store: ExpiringStore = store
         self._sessions: SessionService = sessions
-        self._passwords: PasswordHashing = passwords
+        self._passwords: PasswordHasher = passwords
         self._limiter: RateLimiter = limiter
-        self._composer: EmailComposer = composer
+        self._mailer: AuthMailer = mailer
 
     def find(self, tokens: BrowserTokens) -> PendingSignUp | None:
         """Find the sign-up in progress.
@@ -233,10 +233,10 @@ class SignUpService:
         code: str = f"{secrets.randbelow(1_000_000):06}"
         try:
             if is_registered:
-                self._composer.send_already_registered(pending.email, self._settings.app_url, locale)
+                self._mailer.send_already_registered(pending.email, self._settings.app_url, locale)
             else:
                 minutes: int = int(self._settings.pending_lifetime.total_seconds() // 60)
-                self._composer.send_code(pending.email, code, minutes, locale)
+                self._mailer.send_code(pending.email, code, minutes, locale)
         except EmailDeliveryError as error:
             raise AuthError(AuthErrorCode.EMAIL_FAILED) from error
         return self._keep(

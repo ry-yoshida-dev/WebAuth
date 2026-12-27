@@ -2,7 +2,7 @@
 
 import unicodedata
 
-from argon2 import PasswordHasher
+import argon2
 from argon2.exceptions import VerificationError
 
 from ..auth_error import AuthError
@@ -10,7 +10,7 @@ from ..auth_error_code import AuthErrorCode
 from .secret import new_secret
 
 
-class PasswordHashing:
+class PasswordHasher:
     """Checks and hashes passwords with Argon2id.
 
     Parameters
@@ -24,7 +24,7 @@ class PasswordHashing:
     def __init__(self, min_length: int, max_length: int) -> None:
         self._min_length: int = min_length
         self._max_length: int = max_length
-        self._hasher: PasswordHasher = PasswordHasher()
+        self._hasher: argon2.PasswordHasher = argon2.PasswordHasher()
         self._unused_hash: str = self._hasher.hash(new_secret())
 
     def hash(self, password: str) -> str:

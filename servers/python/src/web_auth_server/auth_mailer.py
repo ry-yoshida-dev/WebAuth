@@ -1,4 +1,4 @@
-"""Text of the emails, in each language."""
+"""Writing and sending of the emails, in each language."""
 
 from dataclasses import dataclass
 
@@ -7,7 +7,7 @@ from .locale import Locale
 
 
 @dataclass(frozen=True)
-class EmailComposer:
+class AuthMailer:
     """Writes the emails in the user's language and sends them.
 
     Parameters

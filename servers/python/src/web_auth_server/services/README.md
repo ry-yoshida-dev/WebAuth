@@ -9,7 +9,7 @@ What the routes do, independent of HTTP.
 | Component | Responsibility |
 |-----------|----------------|
 | [email_address.py](email_address.py) | Checking of email addresses |
-| [password_hashing.py](password_hashing.py) | Checking and hashing of passwords |
+| [password_hasher.py](password_hasher.py) | Checking and hashing of passwords |
 | [password_service.py](password_service.py) | Signing in with a password, and changing it |
 | [provider_service.py](provider_service.py) | Signing in with external accounts, and linking them |
 | [rate_limiter.py](rate_limiter.py) | Counting of events that may only happen so often |

@@ -5,14 +5,14 @@ from datetime import UTC, datetime
 
 from ..auth_error import AuthError
 from ..auth_error_code import AuthErrorCode
+from ..auth_mailer import AuthMailer
 from ..auth_settings import AuthSettings
-from ..email_composer import EmailComposer
 from ..email_delivery_error import EmailDeliveryError
 from ..locale import Locale
 from ..models import Account, BrowserTokens
 from ..storage import AccountStore, ExpiringStore
 from .email_address import parse_email
-from .password_hashing import PasswordHashing
+from .password_hasher import PasswordHasher
 from .rate_limiter import RateLimiter
 from .secret import hash_secret, new_secret
 from .session_service import SessionService
@@ -33,11 +33,11 @@ class PasswordService:
         Where reset links are kept.
     sessions : SessionService
         Starts and ends sign-ins.
-    passwords : PasswordHashing
+    passwords : PasswordHasher
         Checks and hashes passwords.
     limiter : RateLimiter
         Limits emails and password entries.
-    composer : EmailComposer
+    mailer : AuthMailer
         Sends the emails.
     """
 
@@ -47,17 +47,17 @@ class PasswordService:
         accounts: AccountStore,
         store: ExpiringStore,
         sessions: SessionService,
-        passwords: PasswordHashing,
+        passwords: PasswordHasher,
         limiter: RateLimiter,
-        composer: EmailComposer,
+        mailer: AuthMailer,
     ) -> None:
         self._settings: AuthSettings = settings
         self._accounts: AccountStore = accounts
         self._store: ExpiringStore = store
         self._sessions: SessionService = sessions
-        self._passwords: PasswordHashing = passwords
+        self._passwords: PasswordHasher = passwords
         self._limiter: RateLimiter = limiter
-        self._composer: EmailComposer = composer
+        self._mailer: AuthMailer = mailer
 
     def sign_in(self, email: str, password: str) -> BrowserTokens:
         """Sign in with a password.
@@ -126,7 +126,7 @@ class PasswordService:
         # In the fragment, the token is not sent to the server of the page and stays out of its logs.
         link: str = f"{self._settings.app_url}#reset_token={token}"
         try:
-            self._composer.send_reset_link(email, link, lifetime_minutes, locale)
+            self._mailer.send_reset_link(email, link, lifetime_minutes, locale)
         except EmailDeliveryError:
             _LOGGER.exception("A password reset link could not be sent")
 

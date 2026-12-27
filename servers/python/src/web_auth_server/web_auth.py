@@ -8,14 +8,14 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from .auth_error import AuthError
+from .auth_mailer import AuthMailer
 from .auth_settings import AuthSettings
-from .email_composer import EmailComposer
 from .email_sender import EmailSender
 from .http import AuthRoutes
 from .models import Account
 from .oauth_provider import OAuthProvider
 from .services import (
-    PasswordHashing,
+    PasswordHasher,
     PasswordService,
     ProviderService,
     RateLimiter,
@@ -51,17 +51,15 @@ class WebAuth:
         providers: Sequence[OAuthProvider] = (),
     ) -> None:
         sessions: SessionService = SessionService(accounts, expiring_store, settings.session_lifetime)
-        hashing: PasswordHashing = PasswordHashing(settings.min_password_length, settings.max_password_length)
+        hasher: PasswordHasher = PasswordHasher(settings.min_password_length, settings.max_password_length)
         limiter: RateLimiter = RateLimiter(expiring_store)
-        composer: EmailComposer = EmailComposer(email_sender, settings.app_name)
-        sign_ups: SignUpService = SignUpService(
-            settings, accounts, expiring_store, sessions, hashing, limiter, composer
-        )
+        mailer: AuthMailer = AuthMailer(email_sender, settings.app_name)
+        sign_ups: SignUpService = SignUpService(settings, accounts, expiring_store, sessions, hasher, limiter, mailer)
         self._routes: AuthRoutes = AuthRoutes(
             settings,
             sessions,
             sign_ups,
-            PasswordService(settings, accounts, expiring_store, sessions, hashing, limiter, composer),
+            PasswordService(settings, accounts, expiring_store, sessions, hasher, limiter, mailer),
             ProviderService(settings, providers, accounts, expiring_store, sessions, sign_ups),
             limiter,
         )

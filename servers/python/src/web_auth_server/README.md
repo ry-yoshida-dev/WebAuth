@@ -13,7 +13,7 @@ Package of the server; [\_\_init\_\_.py](__init__.py) is the public API and [web
 | [auth_error_code.py](auth_error_code.py) | Reasons a request is refused, as sent to the browser |
 | [auth_settings.py](auth_settings.py) | Settings of the sign-in routes |
 | [authorization_code_client.py](authorization_code_client.py) | HTTP side of the OAuth 2.0 authorization code flow |
-| [email_composer.py](email_composer.py) | Text of the emails, in each language |
+| [auth_mailer.py](auth_mailer.py) | Writing and sending of the emails, in each language |
 | [email_delivery_error.py](email_delivery_error.py) | Error raised when an email could not be sent |
 | [email_sender.py](email_sender.py) | How emails leave the server |
 | [email_senders](email_senders/README.md) | Ways of sending emails |

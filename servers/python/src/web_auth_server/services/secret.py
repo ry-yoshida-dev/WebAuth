@@ -18,7 +18,7 @@ def new_secret() -> str:
 def hash_secret(secret: str) -> str:
     """Hash a secret for storage, so that a leaked database holds nothing usable.
 
-    Only for secrets too long to guess; passwords need ``PasswordHashing``.
+    Only for secrets too long to guess; passwords need ``PasswordHasher``.
 
     Parameters
     ----------

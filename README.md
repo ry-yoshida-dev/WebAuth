@@ -30,8 +30,8 @@ point `@web-auth/web`'s dependency on `@web-auth/core` at the same file:
 ```json
 {
   "dependencies": {
-    "@web-auth/core": "https://github.com/ry-yoshida-dev/WebAuth/releases/download/v0.1.0/web-auth-core-0.1.0.tgz",
-    "@web-auth/web": "https://github.com/ry-yoshida-dev/WebAuth/releases/download/v0.1.0/web-auth-web-0.1.0.tgz"
+    "@web-auth/core": "https://github.com/ry-yoshida-dev/WebAuth/releases/download/v0.3.0/web-auth-core-0.3.0.tgz",
+    "@web-auth/web": "https://github.com/ry-yoshida-dev/WebAuth/releases/download/v0.3.0/web-auth-web-0.3.0.tgz"
   },
   "overrides": {
     "@web-auth/core": "$@web-auth/core"
