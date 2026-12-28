@@ -21,7 +21,7 @@ OpenID Connect is added by describing it ([docs/providers.md](docs/providers.md)
 Python server:
 
 ```bash
-pip install web-auth-server --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
+uv pip install web-auth-server --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
 ```
 
 The npm packages are not on the npm registry: each release attaches them to its GitHub Release. Install both, and
